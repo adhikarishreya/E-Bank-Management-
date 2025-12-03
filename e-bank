@@ -1,0 +1,67 @@
+#include <stdio.h>
+
+struct Bank {
+    int accNo;
+    char name[20];
+    float balance;
+} b[50];
+
+int count = 0;
+
+void create() {
+    printf("Account No: "); scanf("%d", &b[count].accNo);
+    printf("Name: "); scanf("%s", b[count].name);
+    b[count].balance = 0;
+    printf("Account Created!\n");
+    count++;
+}
+
+void deposit() {
+    int no, amt;
+    printf("Enter Account No: "); scanf("%d", &no);
+    printf("Amount to Deposit: "); scanf("%d", &amt);
+
+    for (int i = 0; i < count; i++)
+        if (b[i].accNo == no) {
+            b[i].balance += amt;
+            printf("Deposited!\n");
+            return;
+        }
+    printf("Account not found!\n");
+}
+
+void withdraw() {
+    int no, amt;
+    printf("Enter Account No: "); scanf("%d", &no);
+    printf("Amount to Withdraw: "); scanf("%d", &amt);
+
+    for (int i = 0; i < count; i++)
+        if (b[i].accNo == no) {
+            if (amt <= b[i].balance) {
+                b[i].balance -= amt;
+                printf("Withdrawn!\n");
+            } else printf("Insufficient Balance!\n");
+            return;
+        }
+    printf("Account not found!\n");
+}
+
+void view() {
+    for (int i = 0; i < count; i++)
+        printf("\nAcc:%d Name:%s Balance:%.2f",
+               b[i].accNo, b[i].name, b[i].balance);
+}
+
+int main() {
+    int ch;
+    while (1) {
+        printf("\n1.Create 2.Deposit 3.Withdraw 4.View 5.Exit: ");
+        scanf("%d", &ch);
+
+        if (ch == 1) create();
+        else if (ch == 2) deposit();
+        else if (ch == 3) withdraw();
+        else if (ch == 4) view();
+        else break;
+    }
+}
